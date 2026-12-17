@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'Views/loading_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -7,16 +8,19 @@ void main() {
 }
 
 class Loading extends StatelessWidget {
-  const Loading({super.key});
+  final Future<bool> Function()? internetCheck;
 
- @override
-  Widget build(BuildContext context){
+  const Loading({super.key, this.internetCheck});
+
+  @override
+  Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'DND BuildAI',
       theme: AppTheme.lightTheme,
-      themeMode: ThemeMode.light,
-      home: const LoadingScreen()
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
+      home: LoadingScreen(internetCheck: internetCheck),
     );
   }
 }

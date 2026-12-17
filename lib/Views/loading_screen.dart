@@ -1,11 +1,18 @@
 
 import 'package:material_ui/material_ui.dart';
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
+
 import '../theme/app_colors.dart';
 import 'login.dart';
 
 
 class LoadingScreen extends StatefulWidget {
-  const LoadingScreen({super.key});
+  final Future<bool> Function()? internetCheck;
+
+  LoadingScreen({
+    super.key,
+    this.internetCheck,
+  });
 
   @override
   State<LoadingScreen> createState() => _SplashScreenState();
@@ -15,6 +22,9 @@ class _SplashScreenState extends State<LoadingScreen>
     with SingleTickerProviderStateMixin {
 
   late AnimationController _loadingController;
+  bool _isCheckingInternet = true;
+  bool _hasInternet = false;
+  String? _connectionError;
 
   @override
   void initState() {
@@ -22,18 +32,61 @@ class _SplashScreenState extends State<LoadingScreen>
 
     _loadingController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 3),
+      duration: Duration(seconds: 3),
     );
 
-    _loadingController.forward().whenComplete(() {
+    _checkInternet(isInitial: true);
+  }
+
+  Future<void> _checkInternet({bool isInitial = false}) async {
+    if (_isCheckingInternet && !isInitial) return;
+
+    if (!isInitial) {
+      setState(() {
+        _isCheckingInternet = true;
+        _hasInternet = false;
+        _connectionError = null;
+      });
+    }
+
+    final loadingAnimation = _loadingController.forward(from: 0);
+
+    try {
+      final checkInternet = widget.internetCheck;
+      final hasInternet = checkInternet == null
+          ? await InternetConnection().hasInternetAccess
+          : await checkInternet();
+
       if (!mounted) return;
+
+      setState(() {
+        _isCheckingInternet = false;
+        _hasInternet = hasInternet;
+      });
+
+      if (!hasInternet) {
+        _loadingController.stop();
+        return;
+      }
+
+      await loadingAnimation;
+      if (!mounted) return;
+
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const LoginScreen(),
+          builder: (context) => LoginScreen(),
         ),
       );
-    });
+    } on Exception catch (error) {
+      if (!mounted) return;
+      _loadingController.stop();
+      setState(() {
+        _isCheckingInternet = false;
+        _hasInternet = false;
+        _connectionError = error.toString();
+      });
+    }
   }
 
   @override
@@ -44,8 +97,9 @@ class _SplashScreenState extends State<LoadingScreen>
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Scaffold(
-      backgroundColor: AppColors.darkBackground,
+      backgroundColor: colors.background,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -61,14 +115,14 @@ class _SplashScreenState extends State<LoadingScreen>
             height: double.infinity,
             child: Column(
               children: [
-                const Spacer(flex: 3),
+                Spacer(flex: 3),
 
                 // Construction wireframe logo
                 SizedBox(
                   height: logoHeight,
                   width: logoWidth,
-                  child: const CustomPaint(
-                    painter: ConstructionLogoPainter(),
+                  child: CustomPaint(
+                    painter: ConstructionLogoPainter(colors),
                   ),
                 ),
 
@@ -82,28 +136,28 @@ class _SplashScreenState extends State<LoadingScreen>
                       fontWeight: FontWeight.w400,
                       letterSpacing: -1,
                     ),
-                    children: const [
+                    children: [
                       TextSpan(
                         text: 'DND Build',
-                        style: TextStyle(color: AppColors.darkText),
+                        style: TextStyle(color: colors.text),
                       ),
                       TextSpan(
                         text: 'AI',
                         style: TextStyle(
-                          color: AppColors.primary,
+                          color: colors.primary,
                         ),
                       ),
                     ],
                   ),
                 ),
 
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
 
-                const Text(
+                Text(
                   'DND CONSTRUCTION AND SERVICES',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: AppColors.darkTextSecondary,
+                    color: colors.textSecondary,
                     fontSize: 10,
                     letterSpacing: 2.2,
                   ),
@@ -117,7 +171,7 @@ class _SplashScreenState extends State<LoadingScreen>
                     'AI-Powered Construction Management',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: AppColors.darkTextSecondary,
+                      color: colors.textSecondary,
                       fontSize: (screenWidth * 0.037).clamp(13.0, 17.0),
                     ),
                   ),
@@ -136,7 +190,7 @@ class _SplashScreenState extends State<LoadingScreen>
                         children: [
                           Container(
                             decoration: BoxDecoration(
-                              color: AppColors.darkSurfaceLight,
+                              color: colors.surfaceLight,
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
@@ -144,7 +198,7 @@ class _SplashScreenState extends State<LoadingScreen>
                             widthFactor: _loadingController.value,
                             child: Container(
                               decoration: BoxDecoration(
-                                color: AppColors.primary,
+                                color: colors.primary,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                             ),
@@ -155,32 +209,55 @@ class _SplashScreenState extends State<LoadingScreen>
                   },
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
 
-                const Text(
-                  'Loading...',
-                  style: TextStyle(
-                    color: AppColors.darkTextSecondary,
-                    fontSize: 12,
+                if (_isCheckingInternet)
+                  Text(
+                    'Checking internet connection...',
+                    style: TextStyle(
+                      color: colors.textSecondary,
+                      fontSize: 12,
+                    ),
+                  )
+                else if (_hasInternet)
+                  Text(
+                    'Internet connected. Opening login...',
+                    style: TextStyle(
+                      color: colors.textSecondary,
+                      fontSize: 12,
+                    ),
+                  )
+                else
+                  GestureDetector(
+                    onTap: () => _checkInternet(),
+                    child: Text(
+                      _connectionError == null
+                          ? 'No internet connection. Tap to retry.'
+                          : 'Could not check internet: $_connectionError. Tap to retry.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: colors.primary,
+                        fontSize: 12,
+                      ),
+                    ),
                   ),
-                ),
 
-                const Spacer(flex: 3),
+                Spacer(flex: 3),
 
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(horizontal: 12),
                   child: Text(
                     'BUILT FOR DND. DESIGNED AROUND YOU.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: AppColors.darkTextSecondary,
+                      color: colors.textSecondary,
                       fontSize: 10,
                       letterSpacing: 0.8,
                     ),
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
               ],
             ),
           );
@@ -193,17 +270,19 @@ class _SplashScreenState extends State<LoadingScreen>
 
 // 3D Construction Wireframe
 class ConstructionLogoPainter extends CustomPainter {
-  const ConstructionLogoPainter();
+  final AppPalette colors;
+
+  const ConstructionLogoPainter(this.colors);
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = AppColors.darkTextSecondary
+      ..color = colors.textSecondary
       ..strokeWidth = 0.8
       ..style = PaintingStyle.stroke;
 
     final cyanPaint = Paint()
-      ..color = AppColors.primary
+      ..color = colors.primary
       ..strokeWidth = 1.1
       ..style = PaintingStyle.stroke;
 
@@ -257,7 +336,8 @@ class ConstructionLogoPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    return false;
+  bool shouldRepaint(covariant ConstructionLogoPainter oldDelegate) {
+    return colors.primary != oldDelegate.colors.primary ||
+        colors.textSecondary != oldDelegate.colors.textSecondary;
   }
 }

@@ -32,7 +32,7 @@ class _LoginScreenState extends State<LoginScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: AppColors.darkSurfaceLight,
+        backgroundColor: AppColors.of(context).surfaceLight,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -41,7 +41,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.darkBackground,
+      backgroundColor: AppColors.of(context).background,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -63,21 +63,21 @@ class _LoginScreenState extends State<LoginScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
 
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12),
 
                       // Company name - Top
-                      const Text(
+                      Text(
                         'DND CONSTRUCTION AND SERVICES',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: AppColors.darkTextSecondary,
+                          color: AppColors.of(context).textSecondary,
                           fontSize: 9,
                           letterSpacing: 1.8,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
 
-                      const SizedBox(height: 44),
+                      SizedBox(height: 44),
 
                       // Construction Logo
                       Center(
@@ -89,12 +89,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12),
 
                       // DND BuildAI
                       Center(
                         child: RichText(
-                          text: const TextSpan(
+                          text: TextSpan(
                             style: TextStyle(
                               fontSize: 23,
                               fontWeight: FontWeight.w400,
@@ -104,13 +104,13 @@ class _LoginScreenState extends State<LoginScreen> {
                               TextSpan(
                                 text: 'DND Build',
                                 style: TextStyle(
-                                  color: AppColors.darkText,
+                                  color: AppColors.of(context).text,
                                 ),
                               ),
                               TextSpan(
                                 text: 'AI',
                                 style: TextStyle(
-                                  color: AppColors.primary,
+                                  color: AppColors.of(context).primary,
                                 ),
                               ),
                             ],
@@ -118,51 +118,51 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 7),
+                      SizedBox(height: 7),
 
                       // Company subtitle
-                      const Text(
+                      Text(
                         'DND CONSTRUCTION AND SERVICES',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: AppColors.darkTextSecondary,
+                          color: AppColors.of(context).textSecondary,
                           fontSize: 9,
                           letterSpacing: 1.7,
                         ),
                       ),
 
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
 
                       // Tagline
-                      const Text(
+                      Text(
                         'Your space. Your project. All in one place.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: AppColors.darkTextSecondary,
+                          color: AppColors.of(context).textSecondary,
                           fontSize: 12,
                         ),
                       ),
 
-                      const SizedBox(height: 40),
+                      SizedBox(height: 40),
 
                       // Email label
-                      const Text(
+                      Text(
                         'Email address',
                         style: TextStyle(
-                          color: AppColors.darkText,
+                          color: AppColors.of(context).text,
                           fontSize: 11,
                         ),
                       ),
 
-                      const SizedBox(height: 7),
+                      SizedBox(height: 7),
 
                       // Email field
                       TextField(
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.next,
-                        style: const TextStyle(
-                          color: AppColors.darkText,
+                        style: TextStyle(
+                          color: AppColors.of(context).text,
                           fontSize: 13,
                         ),
                         decoration: _inputDecoration(
@@ -171,26 +171,26 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
 
                       // Password label
-                      const Text(
+                      Text(
                         'Password',
                         style: TextStyle(
-                          color: AppColors.darkText,
+                          color: AppColors.of(context).text,
                           fontSize: 11,
                         ),
                       ),
 
-                      const SizedBox(height: 7),
+                      SizedBox(height: 7),
 
                       // Password field
                       TextField(
                         controller: _passwordController,
                         obscureText: _obscurePassword,
                         textInputAction: TextInputAction.done,
-                        style: const TextStyle(
-                          color: AppColors.darkText,
+                        style: TextStyle(
+                          color: AppColors.of(context).text,
                           fontSize: 13,
                         ),
                         decoration: _inputDecoration(
@@ -206,7 +206,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12),
 
                       // Remember me / Forgot password
                       Row(
@@ -216,10 +216,10 @@ class _LoginScreenState extends State<LoginScreen> {
                             height: 24,
                             child: Checkbox(
                               value: _rememberMe,
-                              activeColor: AppColors.primary,
+                              activeColor: AppColors.of(context).primary,
                               checkColor: Colors.black,
-                              side: const BorderSide(
-                                color: AppColors.primary,
+                              side: BorderSide(
+                                color: AppColors.of(context).primary,
                                 width: 1.5,
                               ),
                               shape: RoundedRectangleBorder(
@@ -233,17 +233,17 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ),
 
-                          const SizedBox(width: 5),
+                          SizedBox(width: 5),
 
-                          const Text(
+                          Text(
                             'Remember me',
                             style: TextStyle(
-                              color: AppColors.darkTextSecondary,
+                              color: AppColors.of(context).textSecondary,
                               fontSize: 11,
                             ),
                           ),
 
-                          const Spacer(),
+                          Spacer(),
 
                           TextButton(
                             onPressed: () {
@@ -257,10 +257,10 @@ class _LoginScreenState extends State<LoginScreen> {
                               tapTargetSize:
                                   MaterialTapTargetSize.shrinkWrap,
                             ),
-                            child: const Text(
+                            child: Text(
                               'Forgot password?',
                               style: TextStyle(
-                                color: AppColors.primary,
+                                color: AppColors.of(context).primary,
                                 fontSize: 11,
                               ),
                             ),
@@ -268,7 +268,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       ),
 
-                      const SizedBox(height: 18),
+                      SizedBox(height: 18),
 
                       // Sign in button
                       SizedBox(
@@ -276,7 +276,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: ElevatedButton(
                           onPressed: _handleLogin,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primary,
+                            backgroundColor: AppColors.of(context).primary,
                             foregroundColor: Colors.black,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
@@ -286,12 +286,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.arrow_forward,
                                 size: 19,
                               ),
-                              const SizedBox(width: 10),
-                              const Text(
+                              SizedBox(width: 10),
+                              Text(
                                 'Sign in',
                                 style: TextStyle(
                                   fontSize: 13,
@@ -303,17 +303,17 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 22),
+                      SizedBox(height: 22),
 
                       // Registration link
                       Center(
                         child: Wrap(
                           alignment: WrapAlignment.center,
                           children: [
-                            const Text(
+                            Text(
                               'New to DND? ',
                               style: TextStyle(
-                                color: AppColors.darkTextSecondary,
+                                color: AppColors.of(context).textSecondary,
                                 fontSize: 11,
                               ),
                             ),
@@ -323,14 +323,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                 Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const RegistrationScreen(),
+        builder: (context) => RegistrationScreen(),
       ),
     );
                               },
-                              child: const Text(
+                              child: Text(
                                 'Create a client account',
                                 style: TextStyle(
-                                  color: AppColors.darkText,
+                                  color: AppColors.of(context).text,
                                   fontSize: 11,
                                 ),
                               ),
@@ -339,7 +339,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 20),
+                      SizedBox(height: 20),
                     ],
                   ),
                 ),
@@ -359,12 +359,12 @@ class _LoginScreenState extends State<LoginScreen> {
   }) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(
-        color: AppColors.darkTextSecondary,
+      hintStyle: TextStyle(
+        color: AppColors.of(context).textSecondary,
         fontSize: 13,
       ),
       filled: true,
-      fillColor: AppColors.darkSurface,
+      fillColor: AppColors.of(context).surface,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: 13,
         vertical: 14,
@@ -373,21 +373,21 @@ class _LoginScreenState extends State<LoginScreen> {
         onPressed: onIconPressed,
         icon: Icon(
           icon,
-          color: AppColors.darkTextSecondary,
+          color: AppColors.of(context).textSecondary,
           size: 19,
         ),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(9),
-        borderSide: const BorderSide(
-          color: AppColors.darkBorder,
+        borderSide: BorderSide(
+          color: AppColors.of(context).border,
           width: 1,
         ),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(9),
-        borderSide: const BorderSide(
-          color: AppColors.primary,
+        borderSide: BorderSide(
+          color: AppColors.of(context).primary,
           width: 1.2,
         ),
       ),
@@ -398,7 +398,7 @@ class _LoginScreenState extends State<LoginScreen> {
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => const MenuScreen(),
+        builder: (context) => MenuScreen(),
       ),
     );
   }

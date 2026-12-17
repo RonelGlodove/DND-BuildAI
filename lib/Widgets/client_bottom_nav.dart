@@ -6,7 +6,7 @@ class ClientBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
-  const ClientBottomNav({
+  ClientBottomNav({
     super.key,
     required this.currentIndex,
     required this.onTap,
@@ -34,11 +34,11 @@ class ClientBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.darkBackground,
+      decoration: BoxDecoration(
+        color: AppColors.of(context).background,
         border: Border(
           top: BorderSide(
-            color: AppColors.darkBorder,
+            color: AppColors.of(context).border,
             width: 1,
           ),
         ),
@@ -57,20 +57,20 @@ class ClientBottomNav extends StatelessWidget {
                 return Expanded(
                   child: InkWell(
                     onTap: () => onTap(index),
-                    splashColor: AppColors.primary.withOpacity(0.10),
+                    splashColor: AppColors.of(context).primary.withOpacity(0.10),
                     highlightColor: Colors.transparent,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
+                          duration: Duration(milliseconds: 200),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 15,
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? AppColors.primary.withOpacity(0.13)
+                                ? AppColors.of(context).primary.withOpacity(0.13)
                                 : Colors.transparent,
                             borderRadius: BorderRadius.circular(20),
                           ),
@@ -78,12 +78,12 @@ class ClientBottomNav extends StatelessWidget {
                             item.icon,
                             size: 21,
                             color: isSelected
-                                ? AppColors.primary
-                                : AppColors.darkTextSecondary,
+                                ? AppColors.of(context).primary
+                                : AppColors.of(context).textSecondary,
                           ),
                         ),
 
-                        const SizedBox(height: 3),
+                        SizedBox(height: 3),
 
                         Text(
                           item.label,
@@ -93,8 +93,8 @@ class ClientBottomNav extends StatelessWidget {
                                 ? FontWeight.w600
                                 : FontWeight.normal,
                             color: isSelected
-                                ? AppColors.primary
-                                : AppColors.darkTextSecondary,
+                                ? AppColors.of(context).primary
+                                : AppColors.of(context).textSecondary,
                           ),
                         ),
                       ],

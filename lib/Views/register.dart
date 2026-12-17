@@ -37,7 +37,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: AppColors.darkSurfaceLight,
+        backgroundColor: AppColors.of(context).surfaceLight,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -64,7 +64,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.darkBackground,
+      backgroundColor: AppColors.of(context).background,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -94,21 +94,21 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               onPressed: () {
                                 Navigator.maybePop(context);
                               },
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.arrow_back,
-                                color: AppColors.darkText,
+                                color: AppColors.of(context).text,
                                 size: 22,
                               ),
                               padding: EdgeInsets.zero,
-                              constraints: const BoxConstraints(
+                              constraints: BoxConstraints(
                                 minWidth: 32,
                                 minHeight: 40,
                               ),
                             ),
 
-                            const SizedBox(width: 8),
+                            SizedBox(width: 8),
 
-                            const Expanded(
+                            Expanded(
                               child: Column(
                                 crossAxisAlignment:
                                     CrossAxisAlignment.start,
@@ -116,7 +116,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                   Text(
                                     'CLIENT REGISTRATION',
                                     style: TextStyle(
-                                      color: AppColors.darkTextSecondary,
+                                      color: AppColors.of(context).textSecondary,
                                       fontSize: 9,
                                       letterSpacing: 1.7,
                                       fontWeight: FontWeight.w600,
@@ -126,7 +126,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                   Text(
                                     'Create your account',
                                     style: TextStyle(
-                                      color: AppColors.darkText,
+                                      color: AppColors.of(context).text,
                                       fontSize: 19,
                                       fontWeight: FontWeight.w400,
                                     ),
@@ -145,15 +145,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                       'DND Construction and Services',
                                 );
                               },
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.more_horiz,
-                                color: AppColors.darkText,
+                                color: AppColors.of(context).text,
                               ),
                             ),
                           ],
                         ),
 
-                        const SizedBox(height: 24),
+                        SizedBox(height: 24),
 
                         // Hero section
                         Row(
@@ -168,7 +168,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                   Text(
                                     'A clearer way to build.',
                                     style: TextStyle(
-                                      color: AppColors.darkText,
+                                      color: AppColors.of(context).text,
                                       fontSize: (screenWidth * 0.061)
                                           .clamp(20.0, 25.0),
                                       fontWeight: FontWeight.w700,
@@ -177,12 +177,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                     ),
                                   ),
 
-                                  const SizedBox(height: 10),
+                                  SizedBox(height: 10),
 
-                                  const Text(
+                                  Text(
                                     'Connect with DND from the first idea to the final finish.',
                                     style: TextStyle(
-                                      color: AppColors.darkTextSecondary,
+                                      color: AppColors.of(context).textSecondary,
                                       fontSize: 11,
                                       height: 1.5,
                                     ),
@@ -191,7 +191,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               ),
                             ),
 
-                            const SizedBox(width: 8),
+                            SizedBox(width: 8),
 
                             // Construction logo
                             Expanded(
@@ -205,12 +205,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           ],
                         ),
 
-                        const SizedBox(height: 22),
+                        SizedBox(height: 22),
 
                         // Full name
                         _buildLabel('Full name'),
 
-                        const SizedBox(height: 7),
+                        SizedBox(height: 7),
 
                         TextFormField(
                           controller: _nameController,
@@ -235,12 +235,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           },
                         ),
 
-                        const SizedBox(height: 16),
+                        SizedBox(height: 16),
 
                         // Email
                         _buildLabel('Email address'),
 
-                        const SizedBox(height: 7),
+                        SizedBox(height: 7),
 
                         TextFormField(
                           controller: _emailController,
@@ -270,12 +270,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           },
                         ),
 
-                        const SizedBox(height: 16),
+                        SizedBox(height: 16),
 
                         // Mobile number
                         _buildLabel('Mobile number'),
 
-                        const SizedBox(height: 7),
+                        SizedBox(height: 7),
 
                         TextFormField(
                           controller: _mobileController,
@@ -305,22 +305,22 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           },
                         ),
 
-                        const SizedBox(height: 7),
+                        SizedBox(height: 7),
 
-                        const Text(
+                        Text(
                           'For your client record. No SMS alerts are sent.',
                           style: TextStyle(
-                            color: AppColors.darkTextSecondary,
+                            color: AppColors.of(context).textSecondary,
                             fontSize: 10,
                           ),
                         ),
 
-                        const SizedBox(height: 18),
+                        SizedBox(height: 18),
 
                         // Password
                         _buildLabel('Password'),
 
-                        const SizedBox(height: 7),
+                        SizedBox(height: 7),
 
                         TextFormField(
                           controller: _passwordController,
@@ -362,22 +362,22 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           },
                         ),
 
-                        const SizedBox(height: 7),
+                        SizedBox(height: 7),
 
-                        const Text(
+                        Text(
                           'At least 8 characters, with letters and numbers.',
                           style: TextStyle(
-                            color: AppColors.darkTextSecondary,
+                            color: AppColors.of(context).textSecondary,
                             fontSize: 10,
                           ),
                         ),
 
-                        const SizedBox(height: 18),
+                        SizedBox(height: 18),
 
                         // Confirm password
                         _buildLabel('Confirm password'),
 
-                        const SizedBox(height: 7),
+                        SizedBox(height: 7),
 
                         TextFormField(
                           controller: _confirmPasswordController,
@@ -409,7 +409,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           },
                         ),
 
-                        const SizedBox(height: 16),
+                        SizedBox(height: 16),
 
                         // Terms and privacy agreement
                         Row(
@@ -420,10 +420,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               height: 23,
                               child: Checkbox(
                                 value: _agreeToTerms,
-                                activeColor: AppColors.primary,
+                                activeColor: AppColors.of(context).primary,
                                 checkColor: Colors.black,
-                                side: const BorderSide(
-                                  color: AppColors.primary,
+                                side: BorderSide(
+                                  color: AppColors.of(context).primary,
                                   width: 1.5,
                                 ),
                                 shape: RoundedRectangleBorder(
@@ -438,15 +438,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               ),
                             ),
 
-                            const SizedBox(width: 7),
+                            SizedBox(width: 7),
 
                             Expanded(
                               child: Wrap(
                                 children: [
-                                  const Text(
+                                  Text(
                                     'I agree to the ',
                                     style: TextStyle(
-                                      color: AppColors.darkTextSecondary,
+                                      color: AppColors.of(context).textSecondary,
                                       fontSize: 10,
                                       height: 1.5,
                                     ),
@@ -458,10 +458,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                         'Terms of Service will be available soon.',
                                       );
                                     },
-                                    child: const Text(
+                                    child: Text(
                                       'Terms of Service',
                                       style: TextStyle(
-                                        color: AppColors.darkText,
+                                        color: AppColors.of(context).text,
                                         fontSize: 10,
                                         decoration:
                                             TextDecoration.underline,
@@ -469,10 +469,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                     ),
                                   ),
 
-                                  const Text(
+                                  Text(
                                     ' and ',
                                     style: TextStyle(
-                                      color: AppColors.darkTextSecondary,
+                                      color: AppColors.of(context).textSecondary,
                                       fontSize: 10,
                                     ),
                                   ),
@@ -483,10 +483,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                         'Privacy Policy will be available soon.',
                                       );
                                     },
-                                    child: const Text(
+                                    child: Text(
                                       'Privacy Policy',
                                       style: TextStyle(
-                                        color: AppColors.darkText,
+                                        color: AppColors.of(context).text,
                                         fontSize: 10,
                                         decoration:
                                             TextDecoration.underline,
@@ -494,10 +494,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                     ),
                                   ),
 
-                                  const Text(
+                                  Text(
                                     ' of DND Construction and Services.',
                                     style: TextStyle(
-                                      color: AppColors.darkTextSecondary,
+                                      color: AppColors.of(context).textSecondary,
                                       fontSize: 10,
                                       height: 1.5,
                                     ),
@@ -508,7 +508,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           ],
                         ),
 
-                        const SizedBox(height: 20),
+                        SizedBox(height: 20),
 
                         // Create account button
                         SizedBox(
@@ -517,7 +517,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           child: ElevatedButton(
                             onPressed: _registerAccount,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primary,
+                              backgroundColor: AppColors.of(context).primary,
                               foregroundColor: Colors.black,
                               elevation: 0,
                               shape: RoundedRectangleBorder(
@@ -525,7 +525,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                     BorderRadius.circular(7),
                               ),
                             ),
-                            child: const Text(
+                            child: Text(
                               'Create client account',
                               style: TextStyle(
                                 fontSize: 13,
@@ -535,17 +535,17 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           ),
                         ),
 
-                        const SizedBox(height: 20),
+                        SizedBox(height: 20),
 
                         // Sign in link
                         Center(
                           child: Wrap(
                             alignment: WrapAlignment.center,
                             children: [
-                              const Text(
+                              Text(
                                 'Already have an account? ',
                                 style: TextStyle(
-                                  color: AppColors.darkTextSecondary,
+                                  color: AppColors.of(context).textSecondary,
                                   fontSize: 11,
                                 ),
                               ),
@@ -554,10 +554,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                 onTap: () {
                                   Navigator.maybePop(context);
                                 },
-                                child: const Text(
+                                child: Text(
                                   'Sign in',
                                   style: TextStyle(
-                                    color: AppColors.darkText,
+                                    color: AppColors.of(context).text,
                                     fontSize: 11,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -567,7 +567,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           ),
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: 15),
                       ],
                     ),
                   ),
@@ -584,8 +584,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   Widget _buildLabel(String label) {
     return Text(
       label,
-      style: const TextStyle(
-        color: AppColors.darkText,
+      style: TextStyle(
+        color: AppColors.of(context).text,
         fontSize: 11,
         fontWeight: FontWeight.w400,
       ),
@@ -594,8 +594,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   // Text field style
   TextStyle _fieldTextStyle() {
-    return const TextStyle(
-      color: AppColors.darkText,
+    return TextStyle(
+      color: AppColors.of(context).text,
       fontSize: 12,
     );
   }
@@ -608,12 +608,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   }) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(
-        color: AppColors.darkTextSecondary,
+      hintStyle: TextStyle(
+        color: AppColors.of(context).textSecondary,
         fontSize: 12,
       ),
       filled: true,
-      fillColor: AppColors.darkSurface,
+      fillColor: AppColors.of(context).surface,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: 12,
         vertical: 15,
@@ -623,36 +623,36 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               onPressed: onIconPressed,
               icon: Icon(
                 icon,
-                color: AppColors.darkTextSecondary,
+                color: AppColors.of(context).textSecondary,
                 size: 19,
               ),
             )
           : null,
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(9),
-        borderSide: const BorderSide(
-          color: AppColors.darkBorder,
+        borderSide: BorderSide(
+          color: AppColors.of(context).border,
           width: 1,
         ),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(9),
-        borderSide: const BorderSide(
-          color: AppColors.primary,
+        borderSide: BorderSide(
+          color: AppColors.of(context).primary,
           width: 1.2,
         ),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(9),
-        borderSide: const BorderSide(
-          color: AppColors.error,
+        borderSide: BorderSide(
+          color: AppColors.of(context).error,
           width: 1,
         ),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(9),
-        borderSide: const BorderSide(
-          color: AppColors.error,
+        borderSide: BorderSide(
+          color: AppColors.of(context).error,
           width: 1.2,
         ),
       ),

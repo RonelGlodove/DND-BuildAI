@@ -7,35 +7,30 @@ class AppTheme {
     useMaterial3: true,
     brightness: Brightness.dark,
 
-    scaffoldBackgroundColor: AppColors.darkBackground,
+    scaffoldBackgroundColor: AppColors.dark.background,
 
-    colorScheme: const ColorScheme.dark(
-      primary: AppColors.primary,
-      secondary: AppColors.secondary,
-      surface: AppColors.darkSurface,
-      error: AppColors.error,
+    colorScheme: ColorScheme.dark(
+      primary: AppColors.dark.primary,
+      secondary: AppColors.dark.secondary,
+      surface: AppColors.dark.surface,
+      error: AppColors.dark.error,
     ),
 
-    appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.darkBackground,
-      foregroundColor: AppColors.darkText,
+    appBarTheme: AppBarTheme(
+      backgroundColor: AppColors.dark.background,
+      foregroundColor: AppColors.dark.text,
       elevation: 0,
     ),
 
     cardTheme: CardThemeData(
-      color: AppColors.darkSurface,
+      color: AppColors.dark.surface,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
       ),
     ),
 
-    inputDecorationTheme: _inputTheme(
-      AppColors.darkSurface,
-      AppColors.darkBorder,
-      AppColors.darkText,
-      AppColors.darkTextSecondary,
-    ),
+    inputDecorationTheme: _inputTheme(AppColors.dark),
   );
 
   // LIGHT THEME
@@ -43,67 +38,57 @@ class AppTheme {
     useMaterial3: true,
     brightness: Brightness.light,
 
-    scaffoldBackgroundColor: AppColors.lightBackground,
+    scaffoldBackgroundColor: AppColors.light.background,
 
-    colorScheme: const ColorScheme.light(
-      primary: AppColors.primary,
-      secondary: AppColors.secondary,
-      surface: AppColors.lightSurface,
-      error: AppColors.error,
+    colorScheme: ColorScheme.light(
+      primary: AppColors.light.primary,
+      secondary: AppColors.light.secondary,
+      surface: AppColors.light.surface,
+      error: AppColors.light.error,
     ),
 
-    appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.lightBackground,
-      foregroundColor: AppColors.lightText,
+    appBarTheme: AppBarTheme(
+      backgroundColor: AppColors.light.background,
+      foregroundColor: AppColors.light.text,
       elevation: 0,
     ),
 
     cardTheme: CardThemeData(
-      color: AppColors.lightSurface,
+      color: AppColors.light.surface,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
       ),
     ),
 
-    inputDecorationTheme: _inputTheme(
-      AppColors.lightSurface,
-      AppColors.lightBorder,
-      AppColors.lightText,
-      AppColors.lightTextSecondary,
-    ),
+    inputDecorationTheme: _inputTheme(AppColors.light),
   );
 
   // SHARED INPUT STYLES
-  static InputDecorationTheme _inputTheme(
-    Color fill,
-    Color border,
-    Color text,
-    Color hint,
-  ) {
+  static InputDecorationTheme _inputTheme(AppPalette colors) {
     return InputDecorationTheme(
       filled: true,
-      fillColor: fill,
-      hintStyle: TextStyle(color: hint),
-      labelStyle: TextStyle(color: hint),
+      fillColor: colors.surface,
+      hintStyle: TextStyle(color: colors.textSecondary),
+      labelStyle: TextStyle(color: colors.textSecondary),
 
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(color: border),
+        borderSide: BorderSide(color: colors.border),
       ),
 
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(
-          color: AppColors.primary,
+        borderSide: BorderSide(
+          color: colors.primary,
           width: 1.5,
         ),
       ),
 
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(
-          color: AppColors.error,
+        borderSide: BorderSide(
+          color: colors.error,
         ),
       ),
     );

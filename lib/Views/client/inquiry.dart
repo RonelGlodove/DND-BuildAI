@@ -5,9 +5,12 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../theme/app_colors.dart';
 import '../../Widgets/client_bottom_nav.dart';
+import 'inquiry_status.dart';
 
 class InquiryScreen extends StatefulWidget {
-  const InquiryScreen({super.key});
+  final ValueChanged<int>? onNavigate;
+
+  const InquiryScreen({super.key, this.onNavigate});
 
   @override
   State<InquiryScreen> createState() => _InquiryScreenState();
@@ -40,8 +43,6 @@ class _InquiryScreenState extends State<InquiryScreen> {
   String? _selectedFile;
   Uint8List? _selectedImageBytes;
 
-  int _selectedNavIndex = 0;
-
   bool _isSubmitting = false;
 
   final List<String> _projects = [
@@ -63,14 +64,6 @@ class _InquiryScreenState extends State<InquiryScreen> {
     _locationController.dispose();
     _descriptionController.dispose();
     super.dispose();
-  }
-
-  void _onNavigationTap(int index) {
-    setState(() {
-      _selectedNavIndex = index;
-    });
-
-    // Connect your existing navigation destinations here.
   }
 
   Future<void> _pickReferenceImage() async {
@@ -101,7 +94,7 @@ class _InquiryScreenState extends State<InquiryScreen> {
 
     // Connect your inquiry API here.
 
-    await Future.delayed(const Duration(seconds: 1));
+    await Future.delayed(Duration(seconds: 1));
 
     if (!mounted) return;
 
@@ -109,10 +102,18 @@ class _InquiryScreenState extends State<InquiryScreen> {
       _isSubmitting = false;
     });
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Inquiry submitted successfully.'),
-        backgroundColor: AppColors.primary,
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => InquiryStatusScreen(
+          onNavigate: widget.onNavigate,
+          subject: _subjectController.text.trim(),
+          project: _selectedProject ?? 'New project',
+          service: _selectedService ?? 'Other services',
+          location: _locationController.text.trim(),
+          description: _descriptionController.text.trim(),
+          referenceFileName: _selectedFile,
+        ),
       ),
     );
   }
@@ -120,7 +121,7 @@ class _InquiryScreenState extends State<InquiryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.darkBackground,
+      backgroundColor: AppColors.of(context).background,
 
       body: SafeArea(
         child: Column(
@@ -136,7 +137,7 @@ class _InquiryScreenState extends State<InquiryScreen> {
             // ==========================================
             Expanded(
               child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
+                physics: BouncingScrollPhysics(),
                 padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
 
                 child: Form(
@@ -146,24 +147,24 @@ class _InquiryScreenState extends State<InquiryScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Description
-                      const Text(
+                      Text(
                         'Share what you have in mind. A DND coordinator '
                         'will review your request.',
                         style: TextStyle(
-                          color: AppColors.darkTextSecondary,
+                          color: AppColors.of(context).textSecondary,
                           fontSize: 10,
                           height: 1.5,
                         ),
                       ),
 
-                      const SizedBox(height: 20),
+                      SizedBox(height: 20),
 
                       // ==================================
                       // RELATED PROJECT
                       // ==================================
                       _buildLabel('Related project'),
 
-                      const SizedBox(height: 7),
+                      SizedBox(height: 7),
 
                       _buildDropdown(
                         value: _selectedProject,
@@ -175,14 +176,14 @@ class _InquiryScreenState extends State<InquiryScreen> {
                         },
                       ),
 
-                      const SizedBox(height: 15),
+                      SizedBox(height: 15),
 
                       // ==================================
                       // SERVICE NEEDED
                       // ==================================
                       _buildLabel('Service needed'),
 
-                      const SizedBox(height: 7),
+                      SizedBox(height: 7),
 
                       _buildDropdown(
                         value: _selectedService,
@@ -194,28 +195,28 @@ class _InquiryScreenState extends State<InquiryScreen> {
                         },
                       ),
 
-                      const SizedBox(height: 15),
+                      SizedBox(height: 15),
 
                       // ==================================
                       // INQUIRY SUBJECT
                       // ==================================
                       _buildLabel('Inquiry subject'),
 
-                      const SizedBox(height: 7),
+                      SizedBox(height: 7),
 
                       _buildTextField(
                         controller: _subjectController,
                         hint: 'Enter inquiry subject',
                       ),
 
-                      const SizedBox(height: 15),
+                      SizedBox(height: 15),
 
                       // ==================================
                       // PROJECT LOCATION
                       // ==================================
                       _buildLabel('Project location'),
 
-                      const SizedBox(height: 7),
+                      SizedBox(height: 7),
 
                       _buildTextField(
                         controller: _locationController,
@@ -223,14 +224,14 @@ class _InquiryScreenState extends State<InquiryScreen> {
                         suffixIcon: Icons.location_on_outlined,
                       ),
 
-                      const SizedBox(height: 15),
+                      SizedBox(height: 15),
 
                       // ==================================
                       // DESCRIPTION
                       // ==================================
                       _buildLabel('Tell us more'),
 
-                      const SizedBox(height: 7),
+                      SizedBox(height: 7),
 
                       _buildTextField(
                         controller: _descriptionController,
@@ -238,14 +239,14 @@ class _InquiryScreenState extends State<InquiryScreen> {
                         maxLines: 6,
                       ),
 
-                      const SizedBox(height: 15),
+                      SizedBox(height: 15),
 
                       // ==================================
                       // REFERENCE FILES
                       // ==================================
                       _buildLabel('Reference files · optional'),
 
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8),
 
                       if (_selectedFile != null && _selectedImageBytes != null)
                         _buildAttachment(
@@ -253,7 +254,7 @@ class _InquiryScreenState extends State<InquiryScreen> {
                           imageBytes: _selectedImageBytes!,
                         ),
 
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8),
 
                       GestureDetector(
                         onTap: _pickReferenceImage,
@@ -263,14 +264,14 @@ class _InquiryScreenState extends State<InquiryScreen> {
                               ? '+ Choose an image'
                               : '+ Replace image',
                           style: TextStyle(
-                            color: AppColors.primary,
+                            color: AppColors.of(context).primary,
                             fontSize: 9,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
 
-                      const SizedBox(height: 18),
+                      SizedBox(height: 18),
 
                       // ==================================
                       // INFORMATION NOTICE
@@ -280,16 +281,16 @@ class _InquiryScreenState extends State<InquiryScreen> {
                         padding: const EdgeInsets.all(12),
 
                         decoration: BoxDecoration(
-                          color: AppColors.darkSurface,
+                          color: AppColors.of(context).surface,
                           borderRadius: BorderRadius.circular(12),
                         ),
 
-                        child: const Row(
+                        child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Icon(
                               Icons.notifications_none,
-                              color: AppColors.darkTextSecondary,
+                              color: AppColors.of(context).textSecondary,
                               size: 16,
                             ),
 
@@ -301,7 +302,7 @@ class _InquiryScreenState extends State<InquiryScreen> {
                                 'DND typically reviews inquiries within '
                                 '1–2 business days.',
                                 style: TextStyle(
-                                  color: AppColors.darkTextSecondary,
+                                  color: AppColors.of(context).textSecondary,
                                   fontSize: 9,
                                   height: 1.5,
                                 ),
@@ -311,7 +312,7 @@ class _InquiryScreenState extends State<InquiryScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 18),
+                      SizedBox(height: 18),
 
                       // ==================================
                       // SUBMIT BUTTON
@@ -324,8 +325,8 @@ class _InquiryScreenState extends State<InquiryScreen> {
                           onPressed: _isSubmitting ? null : _submitInquiry,
 
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primary,
-                            foregroundColor: AppColors.black,
+                            backgroundColor: AppColors.of(context).primary,
+                            foregroundColor: AppColors.of(context).black,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(7),
@@ -333,15 +334,15 @@ class _InquiryScreenState extends State<InquiryScreen> {
                           ),
 
                           child: _isSubmitting
-                              ? const SizedBox(
+                              ? SizedBox(
                                   height: 20,
                                   width: 20,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
-                                    color: AppColors.black,
+                                    color: AppColors.of(context).black,
                                   ),
                                 )
-                              : const Row(
+                              : Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Icon(Icons.send_outlined, size: 15),
@@ -358,7 +359,7 @@ class _InquiryScreenState extends State<InquiryScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12),
                     ],
                   ),
                 ),
@@ -372,8 +373,9 @@ class _InquiryScreenState extends State<InquiryScreen> {
       // FIXED REUSABLE BOTTOM NAVIGATION
       // ================================================
       bottomNavigationBar: ClientBottomNav(
-        currentIndex: _selectedNavIndex,
-        onTap: _onNavigationTap,
+        currentIndex: 0,
+        onTap: widget.onNavigate ??
+            (_) => Navigator.of(context).popUntil((route) => route.isFirst),
       ),
     );
   }
@@ -387,7 +389,7 @@ class _InquiryScreenState extends State<InquiryScreen> {
       height: 48,
       padding: const EdgeInsets.symmetric(horizontal: 10),
 
-      decoration: const BoxDecoration(color: AppColors.darkBackground),
+      decoration: BoxDecoration(color: AppColors.of(context).background),
 
       child: Row(
         children: [
@@ -396,23 +398,23 @@ class _InquiryScreenState extends State<InquiryScreen> {
               Navigator.pop(context);
             },
 
-            icon: const Icon(
+            icon: Icon(
               Icons.arrow_back,
-              color: AppColors.darkText,
+              color: AppColors.of(context).text,
               size: 19,
             ),
 
             padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 32, minHeight: 40),
+            constraints: BoxConstraints(minWidth: 32, minHeight: 40),
           ),
 
-          const SizedBox(width: 5),
+          SizedBox(width: 5),
 
-          const Expanded(
+          Expanded(
             child: Text(
               "Let's talk about your space",
               style: TextStyle(
-                color: AppColors.darkText,
+                color: AppColors.of(context).text,
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
@@ -423,17 +425,17 @@ class _InquiryScreenState extends State<InquiryScreen> {
             onPressed: () {
               showModalBottomSheet(
                 context: context,
-                backgroundColor: AppColors.darkSurface,
+                backgroundColor: AppColors.of(context).surface,
                 builder: (context) {
                   return SafeArea(
                     child: ListTile(
-                      leading: const Icon(
+                      leading: Icon(
                         Icons.help_outline,
-                        color: AppColors.primary,
+                        color: AppColors.of(context).primary,
                       ),
-                      title: const Text(
+                      title: Text(
                         'Inquiry help',
-                        style: TextStyle(color: AppColors.darkText),
+                        style: TextStyle(color: AppColors.of(context).text),
                       ),
                       onTap: () => Navigator.pop(context),
                     ),
@@ -442,9 +444,9 @@ class _InquiryScreenState extends State<InquiryScreen> {
               );
             },
 
-            icon: const Icon(
+            icon: Icon(
               Icons.more_horiz,
-              color: AppColors.darkText,
+              color: AppColors.of(context).text,
               size: 21,
             ),
           ),
@@ -460,8 +462,8 @@ class _InquiryScreenState extends State<InquiryScreen> {
   Widget _buildLabel(String text) {
     return Text(
       text,
-      style: const TextStyle(
-        color: AppColors.darkText,
+      style: TextStyle(
+        color: AppColors.of(context).text,
         fontSize: 10,
         fontWeight: FontWeight.w500,
       ),
@@ -481,19 +483,19 @@ class _InquiryScreenState extends State<InquiryScreen> {
       initialValue: value,
       isExpanded: true,
 
-      dropdownColor: AppColors.darkSurface,
+      dropdownColor: AppColors.of(context).surface,
 
-      icon: const Icon(
+      icon: Icon(
         Icons.keyboard_arrow_down,
-        color: AppColors.darkTextSecondary,
+        color: AppColors.of(context).textSecondary,
         size: 19,
       ),
 
-      style: const TextStyle(color: AppColors.darkText, fontSize: 10),
+      style: TextStyle(color: AppColors.of(context).text, fontSize: 10),
 
       decoration: InputDecoration(
         filled: true,
-        fillColor: AppColors.darkSurface,
+        fillColor: AppColors.of(context).surface,
 
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 11,
@@ -502,12 +504,12 @@ class _InquiryScreenState extends State<InquiryScreen> {
 
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.darkBorder),
+          borderSide: BorderSide(color: AppColors.of(context).border),
         ),
 
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.primary),
+          borderSide: BorderSide(color: AppColors.of(context).primary),
         ),
       ),
 
@@ -536,7 +538,7 @@ class _InquiryScreenState extends State<InquiryScreen> {
       controller: controller,
       maxLines: maxLines,
 
-      style: const TextStyle(color: AppColors.darkText, fontSize: 10),
+      style: TextStyle(color: AppColors.of(context).text, fontSize: 10),
 
       validator: (value) {
         if (value == null || value.trim().isEmpty) {
@@ -548,16 +550,16 @@ class _InquiryScreenState extends State<InquiryScreen> {
       decoration: InputDecoration(
         hintText: hint,
 
-        hintStyle: const TextStyle(
-          color: AppColors.darkTextSecondary,
+        hintStyle: TextStyle(
+          color: AppColors.of(context).textSecondary,
           fontSize: 10,
         ),
 
         filled: true,
-        fillColor: AppColors.darkSurface,
+        fillColor: AppColors.of(context).surface,
 
         suffixIcon: suffixIcon != null
-            ? Icon(suffixIcon, color: AppColors.darkTextSecondary, size: 17)
+            ? Icon(suffixIcon, color: AppColors.of(context).textSecondary, size: 17)
             : null,
 
         contentPadding: const EdgeInsets.symmetric(
@@ -567,22 +569,22 @@ class _InquiryScreenState extends State<InquiryScreen> {
 
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.darkBorder),
+          borderSide: BorderSide(color: AppColors.of(context).border),
         ),
 
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.primary, width: 1),
+          borderSide: BorderSide(color: AppColors.of(context).primary, width: 1),
         ),
 
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.error),
+          borderSide: BorderSide(color: AppColors.of(context).error),
         ),
 
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.error),
+          borderSide: BorderSide(color: AppColors.of(context).error),
         ),
       ),
     );
@@ -600,9 +602,9 @@ class _InquiryScreenState extends State<InquiryScreen> {
       padding: const EdgeInsets.all(9),
 
       decoration: BoxDecoration(
-        color: AppColors.darkSurface,
+        color: AppColors.of(context).surface,
         borderRadius: BorderRadius.circular(9),
-        border: Border.all(color: AppColors.darkBorder.withOpacity(0.5)),
+        border: Border.all(color: AppColors.of(context).border.withOpacity(0.5)),
       ),
 
       child: Column(
@@ -617,22 +619,22 @@ class _InquiryScreenState extends State<InquiryScreen> {
               fit: BoxFit.cover,
             ),
           ),
-          const SizedBox(height: 5),
+          SizedBox(height: 5),
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.image_outlined,
-                color: AppColors.primary,
+                color: AppColors.of(context).primary,
                 size: 18,
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               Expanded(
                 child: Text(
                   fileName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppColors.darkText,
+                  style: TextStyle(
+                    color: AppColors.of(context).text,
                     fontSize: 9,
                   ),
                 ),
@@ -644,12 +646,12 @@ class _InquiryScreenState extends State<InquiryScreen> {
                     _selectedImageBytes = null;
                   });
                 },
-                icon: const Icon(
+                icon: Icon(
                   Icons.close,
-                  color: AppColors.darkTextSecondary,
+                  color: AppColors.of(context).textSecondary,
                   size: 16,
                 ),
-                constraints: const BoxConstraints(minWidth: 25, minHeight: 25),
+                constraints: BoxConstraints(minWidth: 25, minHeight: 25),
                 padding: EdgeInsets.zero,
               ),
             ],

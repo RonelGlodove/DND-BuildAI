@@ -34,6 +34,72 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text("Let's talk about your space"), findsOneWidget);
+
+      final submit = find.text('Submit inquiry');
+      await tester.ensureVisible(submit);
+      await tester.tap(submit);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Inquiry details'), findsOneWidget);
+      expect(find.text('Living room finish revision'), findsOneWidget);
+      expect(find.text('Mabolo, Pangda-it, Cebu City'), findsOneWidget);
     },
   );
+
+  testWidgets('client tabs and estimate-to-contract flow are connected', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: MenuScreen()));
+
+    await tester.tap(find.text('Design'));
+    await tester.pumpAndSettle();
+    expect(find.text('Start with your room'), findsOneWidget);
+
+    await tester.tap(find.text('Projects'));
+    await tester.pumpAndSettle();
+    expect(find.text('Project overview'), findsOneWidget);
+
+    await tester.tap(find.text('Inbox'));
+    await tester.pumpAndSettle();
+    expect(find.text('Notifications'), findsOneWidget);
+
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    final estimates = find.text('My Estimates & Quotations');
+    await tester.ensureVisible(estimates);
+    await tester.tap(estimates);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Estimate & quotation'), findsOneWidget);
+    await tester.tap(find.text('Accept quotation'));
+    await tester.pumpAndSettle();
+    expect(find.text('Contract'), findsOneWidget);
+
+    await tester.tap(find.text('Accept sample terms'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('View project progress'));
+    await tester.pumpAndSettle();
+    expect(find.text('Project overview'), findsOneWidget);
+
+    await tester.tap(find.text('Inbox'));
+    await tester.pumpAndSettle();
+    expect(find.text('Notifications'), findsOneWidget);
+  });
+
+  testWidgets('notifications open their related client views', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: MenuScreen()));
+
+    await tester.tap(find.text('Inbox'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Your inquiry is being reviewed'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Inquiry details'), findsOneWidget);
+    expect(find.text("I'd like a warm, minimalist finish for our living room. "
+        'Please explore oak flooring, neutral walls and warm lighting '
+        'without changing the room structure.'), findsOneWidget);
+  });
 }

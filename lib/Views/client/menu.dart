@@ -2,26 +2,34 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../theme/app_colors.dart';
 import '../../Widgets/client_bottom_nav.dart';
+import 'client_notifications.dart';
+import 'client_workflow.dart';
 import 'inquiry.dart';
+import 'project_progress.dart';
+import 'room_upload.dart';
 
 class MenuScreen extends StatefulWidget {
-  const MenuScreen({super.key});
+  final int initialIndex;
+
+  const MenuScreen({super.key, this.initialIndex = 0});
 
   @override
   State<MenuScreen> createState() => _MenuScreenState();
 }
 
 class _MenuScreenState extends State<MenuScreen> {
-  int _selectedIndex = 0;
+  late int _selectedIndex;
 
-  final List<Widget> _pages = const [
-    _HomeDashboard(),
-    _PlaceholderPage(title: 'Design Visualization'),
-    _PlaceholderPage(title: 'My Projects'),
-    _PlaceholderPage(title: 'Inbox'),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _selectedIndex = widget.initialIndex >= 0 && widget.initialIndex < 4
+        ? widget.initialIndex
+        : 0;
+  }
 
   void _onNavigationTap(int index) {
+    Navigator.of(context).popUntil((route) => route.isFirst);
     setState(() {
       _selectedIndex = index;
     });
@@ -30,16 +38,27 @@ class _MenuScreenState extends State<MenuScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.darkBackground,
+      backgroundColor: AppColors.of(context).background,
 
       // Main screen content
-      body: IndexedStack(index: _selectedIndex, children: _pages),
-
-      // Fixed reusable bottom navigation
-      bottomNavigationBar: ClientBottomNav(
-        currentIndex: _selectedIndex,
-        onTap: _onNavigationTap,
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: [
+          _HomeDashboard(onNavigate: _onNavigationTap),
+          RoomUploadScreen(onNavigate: _onNavigationTap),
+          ProjectProgressScreen(onNavigate: _onNavigationTap),
+          ClientNotificationsScreen(onNavigate: _onNavigationTap),
+        ],
       ),
+
+      // The selected destination owns its navigation bar; the dashboard
+      // needs one here because its content is not a standalone screen.
+      bottomNavigationBar: _selectedIndex == 0
+          ? ClientBottomNav(
+              currentIndex: _selectedIndex,
+              onTap: _onNavigationTap,
+            )
+          : null,
     );
   }
 }
@@ -49,13 +68,15 @@ class _MenuScreenState extends State<MenuScreen> {
 // ======================================================
 
 class _HomeDashboard extends StatelessWidget {
-  const _HomeDashboard();
+  final ValueChanged<int> onNavigate;
+
+  const _HomeDashboard({required this.onNavigate});
 
   void _showComingSoon(BuildContext context, String feature) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('$feature will be available soon.'),
-        backgroundColor: AppColors.darkSurfaceLight,
+        backgroundColor: AppColors.of(context).surfaceLight,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -76,13 +97,13 @@ class _HomeDashboard extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Column(
+                    Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           'CLIENT WORKSPACE',
                           style: TextStyle(
-                            color: AppColors.darkTextSecondary,
+                            color: AppColors.of(context).textSecondary,
                             fontSize: 9,
                             letterSpacing: 1.8,
                           ),
@@ -91,7 +112,7 @@ class _HomeDashboard extends StatelessWidget {
                         Text(
                           'DND BuildAI',
                           style: TextStyle(
-                            color: AppColors.darkText,
+                            color: AppColors.of(context).text,
                             fontSize: 17,
                             fontWeight: FontWeight.w500,
                           ),
@@ -102,37 +123,37 @@ class _HomeDashboard extends StatelessWidget {
                       onPressed: () {
                         _showComingSoon(context, 'Profile');
                       },
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.account_circle_outlined,
-                        color: AppColors.darkText,
+                        color: AppColors.of(context).text,
                         size: 23,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 13),
-                const Text(
+                SizedBox(height: 13),
+                Text(
                   'MONDAY, 09 NOVEMBER 2026',
                   style: TextStyle(
-                    color: AppColors.darkTextSecondary,
+                    color: AppColors.of(context).textSecondary,
                     fontSize: 9,
                     letterSpacing: 0.7,
                   ),
                 ),
-                const SizedBox(height: 6),
-                const Text(
+                SizedBox(height: 6),
+                Text(
                   'Good morning, Ana.',
                   style: TextStyle(
-                    color: AppColors.darkText,
+                    color: AppColors.of(context).text,
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(height: 5),
-                const Text(
+                SizedBox(height: 5),
+                Text(
                   "Here's where your project stands today.",
                   style: TextStyle(
-                    color: AppColors.darkTextSecondary,
+                    color: AppColors.of(context).textSecondary,
                     fontSize: 11,
                   ),
                 ),
@@ -141,7 +162,7 @@ class _HomeDashboard extends StatelessWidget {
           ),
           Expanded(
             child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
+              physics: BouncingScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(15, 17, 15, 25),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,23 +171,33 @@ class _HomeDashboard extends StatelessWidget {
                   // ACTIVE PROJECT
                   // ==========================================
 
-                  _buildProjectCard(),
+                  InkWell(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            ProjectProgressScreen(onNavigate: onNavigate),
+                      ),
+                    ),
+                    borderRadius: BorderRadius.circular(15),
+                    child: _buildProjectCard(context),
+                  ),
 
-                  const SizedBox(height: 18),
+                  SizedBox(height: 18),
 
                   // ==========================================
                   // WORKSPACE TITLE
                   // ==========================================
-                  const Text(
+                  Text(
                     'Your workspace',
                     style: TextStyle(
-                      color: AppColors.darkText,
+                      color: AppColors.of(context).text,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
 
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
 
                   // ==========================================
                   // WORKSPACE GRID
@@ -174,7 +205,7 @@ class _HomeDashboard extends StatelessWidget {
                   GridView.count(
                     crossAxisCount: 2,
                     shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
+                    physics: NeverScrollableScrollPhysics(),
                     crossAxisSpacing: 9,
                     mainAxisSpacing: 9,
                     childAspectRatio: 2,
@@ -188,7 +219,8 @@ class _HomeDashboard extends StatelessWidget {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const InquiryScreen(),
+                              builder: (context) =>
+                                  InquiryScreen(onNavigate: onNavigate),
                             ),
                           );
                         },
@@ -198,74 +230,103 @@ class _HomeDashboard extends StatelessWidget {
                         context,
                         icon: Icons.crop_free_rounded,
                         title: 'Design Visualization',
+                        onTap: () => onNavigate(1),
                       ),
 
                       _workspaceCard(
                         context,
                         icon: Icons.calculate_outlined,
                         title: 'My Estimates & Quotations',
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => EstimateQuotationScreen(
+                              onNavigate: onNavigate,
+                            ),
+                          ),
+                        ),
                       ),
 
                       _workspaceCard(
                         context,
                         icon: Icons.edit_document,
                         title: 'Contracts',
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                ContractScreen(onNavigate: onNavigate),
+                          ),
+                        ),
                       ),
 
                       _workspaceCard(
                         context,
                         icon: Icons.calendar_month_outlined,
                         title: 'Project Schedule',
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                ProjectProgressScreen(onNavigate: onNavigate),
+                          ),
+                        ),
                       ),
 
                       _workspaceCard(
                         context,
                         icon: Icons.notifications_none,
                         title: 'Notifications',
+                        onTap: () => onNavigate(3),
                       ),
                     ],
                   ),
 
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
 
                   // ==========================================
                   // LATEST NOTIFICATION
                   // ==========================================
                   InkWell(
-                    onTap: () {
-                      _showComingSoon(context, 'Estimate details');
-                    },
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => EstimateQuotationScreen(
+                          onNavigate: onNavigate,
+                        ),
+                      ),
+                    ),
                     borderRadius: BorderRadius.circular(14),
 
                     child: Container(
                       padding: const EdgeInsets.all(13),
 
                       decoration: BoxDecoration(
-                        color: AppColors.darkSurface,
+                        color: AppColors.of(context).surface,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
-                          color: AppColors.darkBorder.withOpacity(0.4),
+                          color: AppColors.of(context).border.withOpacity(0.4),
                         ),
                       ),
 
                       child: Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.description_outlined,
-                            color: AppColors.primary,
+                            color: AppColors.of(context).primary,
                             size: 21,
                           ),
 
-                          const SizedBox(width: 12),
+                          SizedBox(width: 12),
 
-                          const Expanded(
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   'Your materials estimate is ready',
                                   style: TextStyle(
-                                    color: AppColors.darkText,
+                                    color: AppColors.of(context).text,
                                     fontSize: 11,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -276,7 +337,7 @@ class _HomeDashboard extends StatelessWidget {
                                 Text(
                                   'Revision 02 · 6 matched materials · View estimate',
                                   style: TextStyle(
-                                    color: AppColors.darkTextSecondary,
+                                    color: AppColors.of(context).textSecondary,
                                     fontSize: 9,
                                   ),
                                 ),
@@ -284,9 +345,9 @@ class _HomeDashboard extends StatelessWidget {
                             ),
                           ),
 
-                          const Icon(
+                          Icon(
                             Icons.chevron_right,
-                            color: AppColors.darkTextSecondary,
+                            color: AppColors.of(context).textSecondary,
                             size: 19,
                           ),
                         ],
@@ -306,66 +367,66 @@ class _HomeDashboard extends StatelessWidget {
   // PROJECT CARD
   // ================================================
 
-  Widget _buildProjectCard() {
+  Widget _buildProjectCard(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(14),
 
       decoration: BoxDecoration(
-        color: AppColors.darkSurface,
+        color: AppColors.of(context).surface,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: AppColors.darkBorder.withOpacity(0.4)),
+        border: Border.all(color: AppColors.of(context).border.withOpacity(0.4)),
       ),
 
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Project status
-          const Text(
+          Text(
             'ACTIVE PROJECT · PR-026',
             style: TextStyle(
-              color: AppColors.darkTextSecondary,
+              color: AppColors.of(context).textSecondary,
               fontSize: 8,
               letterSpacing: 0.5,
             ),
           ),
 
-          const SizedBox(height: 17),
+          SizedBox(height: 17),
 
           // Project name
-          const Text(
+          Text(
             'Rivera Residence',
             style: TextStyle(
-              color: AppColors.darkText,
+              color: AppColors.of(context).text,
               fontSize: 15,
               fontWeight: FontWeight.w600,
             ),
           ),
 
-          const SizedBox(height: 4),
+          SizedBox(height: 4),
 
-          const Text(
+          Text(
             'Living room refresh · Mandaue City',
-            style: TextStyle(color: AppColors.darkTextSecondary, fontSize: 9),
+            style: TextStyle(color: AppColors.of(context).textSecondary, fontSize: 9),
           ),
 
-          const SizedBox(height: 20),
+          SizedBox(height: 20),
 
           // Progress percentage
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Interior finishes',
                 style: TextStyle(
-                  color: AppColors.darkTextSecondary,
+                  color: AppColors.of(context).textSecondary,
                   fontSize: 10,
                 ),
               ),
 
-              const Text(
+              Text(
                 '42%',
                 style: TextStyle(
-                  color: AppColors.primary,
+                  color: AppColors.of(context).primary,
                   fontSize: 21,
                   fontWeight: FontWeight.bold,
                 ),
@@ -373,32 +434,32 @@ class _HomeDashboard extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
 
           // Progress bar
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
 
-            child: const LinearProgressIndicator(
+            child: LinearProgressIndicator(
               value: 0.42,
               minHeight: 4,
 
-              backgroundColor: AppColors.darkBorder,
+              backgroundColor: AppColors.of(context).border,
 
-              valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+              valueColor: AlwaysStoppedAnimation<Color>(AppColors.of(context).primary),
             ),
           ),
 
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
 
           // Target completion
-          const Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 'Target completion',
                 style: TextStyle(
-                  color: AppColors.darkTextSecondary,
+                  color: AppColors.of(context).textSecondary,
                   fontSize: 9,
                 ),
               ),
@@ -406,7 +467,7 @@ class _HomeDashboard extends StatelessWidget {
               Text(
                 '20 Nov 2026',
                 style: TextStyle(
-                  color: AppColors.darkText,
+                  color: AppColors.of(context).text,
                   fontSize: 9,
                   fontWeight: FontWeight.w500,
                 ),
@@ -437,20 +498,20 @@ class _HomeDashboard extends StatelessWidget {
         padding: const EdgeInsets.all(8),
 
         decoration: BoxDecoration(
-          color: AppColors.darkSurface,
+          color: AppColors.of(context).surface,
           borderRadius: BorderRadius.circular(13),
-          border: Border.all(color: AppColors.darkBorder.withOpacity(0.35)),
+          border: Border.all(color: AppColors.of(context).border.withOpacity(0.35)),
         ),
 
         child: Row(
           children: [
-            Icon(icon, color: AppColors.primary, size: 18),
-            const SizedBox(width: 8),
+            Icon(icon, color: AppColors.of(context).primary, size: 18),
+            SizedBox(width: 8),
             Expanded(
               child: Text(
                 title,
-                style: const TextStyle(
-                  color: AppColors.darkText,
+                style: TextStyle(
+                  color: AppColors.of(context).text,
                   fontSize: 9,
                   height: 1.2,
                 ),
@@ -463,29 +524,3 @@ class _HomeDashboard extends StatelessWidget {
   }
 }
 
-// ======================================================
-// TEMPORARY DESTINATION PAGES
-// ======================================================
-
-class _PlaceholderPage extends StatelessWidget {
-  final String title;
-
-  const _PlaceholderPage({required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      bottom: false,
-      child: Center(
-        child: Text(
-          title,
-          style: const TextStyle(
-            color: AppColors.darkText,
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-    );
-  }
-}
