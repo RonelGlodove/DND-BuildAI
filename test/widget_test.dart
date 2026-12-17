@@ -1,30 +1,40 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:dnd_build_ai/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  Future<void> openLogin(WidgetTester tester) async {
+    await tester.pumpWidget(const Loading());
+    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pumpAndSettle();
+  }
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('loading opens the login screen', (WidgetTester tester) async {
+    await openLogin(tester);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(find.text('Sign in as client'), findsOneWidget);
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('new client link opens registration', (
+    WidgetTester tester,
+  ) async {
+    await openLogin(tester);
+
+    final createAccount = find.text('Create a client account');
+    await tester.ensureVisible(createAccount);
+    await tester.tap(createAccount);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Create your account'), findsOneWidget);
+  });
+
+  testWidgets('sample sign-in opens the menu', (WidgetTester tester) async {
+    await openLogin(tester);
+
+    final signIn = find.text('Sign in as client');
+    await tester.ensureVisible(signIn);
+    await tester.tap(signIn);
+    await tester.pumpAndSettle();
+
+    expect(find.text('CLIENT WORKSPACE'), findsOneWidget);
   });
 }
