@@ -1,57 +1,24 @@
 import 'package:flutter/material.dart';
+import 'Views/loading_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const Loading());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class Loading extends StatelessWidget {
+  const Loading({super.key})
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context){
     return MaterialApp(
+       debugShowCheckedModeBanner: false,
       title: 'DND BuildAI',
       theme: ThemeData(
-        
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: Colors.black,
+        useMaterial3: true,
       ),
-      home: const MyHomePage(title: 'Home'),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-
-  @override
-  Widget build(BuildContext context) {
-    
-    return Scaffold(
-      appBar: AppBar(
-        
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-       
-        title: Text(widget.title),
-      ),
-      body: Center(
-        
-        child: Column(
-          
-          mainAxisAlignment: .center,
-          
-        ),
-      ),
-      
+      home: const LoadingScreen()
     );
   }
 }
