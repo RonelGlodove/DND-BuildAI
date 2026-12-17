@@ -18,7 +18,6 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _passwordController =
       TextEditingController();
 
-  bool _isClient = true;
   bool _rememberMe = true;
   bool _obscurePassword = true;
 
@@ -54,9 +53,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   minHeight: constraints.maxHeight,
                 ),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: screenWidth * 0.043,
-                    vertical: 18,
+                  padding: EdgeInsets.fromLTRB(
+                    screenWidth * 0.043,
+                    28,
+                    screenWidth * 0.043,
+                    18,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -76,7 +77,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 44),
 
                       // Construction Logo
                       Center(
@@ -142,31 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 26),
-
-                      // Client / Administrator selector
-                      Container(
-                        height: 43,
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          color: AppColors.darkSurface,
-                          borderRadius: BorderRadius.circular(9),
-                        ),
-                        child: Row(
-                          children: [
-                            _buildRoleButton(
-                              title: 'Client',
-                              isClient: true,
-                            ),
-                            _buildRoleButton(
-                              title: 'Administrator',
-                              isClient: false,
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      const SizedBox(height: 25),
+                      const SizedBox(height: 40),
 
                       // Email label
                       const Text(
@@ -314,9 +291,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                 size: 19,
                               ),
                               const SizedBox(width: 10),
-                              Text(
-                                'Sign in as ${_isClient ? 'client' : 'administrator'}',
-                                style: const TextStyle(
+                              const Text(
+                                'Sign in',
+                                style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -369,46 +346,6 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             );
           },
-        ),
-      ),
-    );
-  }
-
-  // Role selector button
-  Widget _buildRoleButton({
-    required String title,
-    required bool isClient,
-  }) {
-    final isSelected = _isClient == isClient;
-
-    return Expanded(
-      child: GestureDetector(
-        onTap: () {
-          setState(() {
-            _isClient = isClient;
-          });
-        },
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: isSelected
-                ? AppColors.darkSurfaceLight
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(7),
-          ),
-          child: Text(
-            title,
-            style: TextStyle(
-              color: isSelected
-                  ? AppColors.primary
-                  : AppColors.darkTextSecondary,
-              fontSize: 12,
-              fontWeight: isSelected
-                  ? FontWeight.w600
-                  : FontWeight.w400,
-            ),
-          ),
         ),
       ),
     );

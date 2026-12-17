@@ -320,32 +320,13 @@ class _HomeDashboard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Project status
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'ACTIVE PROJECT · PR-026',
-                style: TextStyle(
-                  color: AppColors.darkTextSecondary,
-                  fontSize: 8,
-                  letterSpacing: 0.5,
-                ),
-              ),
-
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-
-                decoration: BoxDecoration(
-                  color: AppColors.success.withOpacity(0.10),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-
-                child: const Text(
-                  '● On track',
-                  style: TextStyle(color: AppColors.success, fontSize: 8),
-                ),
-              ),
-            ],
+          const Text(
+            'ACTIVE PROJECT · PR-026',
+            style: TextStyle(
+              color: AppColors.darkTextSecondary,
+              fontSize: 8,
+              letterSpacing: 0.5,
+            ),
           ),
 
           const SizedBox(height: 17),
@@ -461,21 +442,18 @@ class _HomeDashboard extends StatelessWidget {
           border: Border.all(color: AppColors.darkBorder.withOpacity(0.35)),
         ),
 
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-
+        child: Row(
           children: [
-            Icon(icon, color: AppColors.primary, size: 16),
-
-            const SizedBox(height: 5),
-
-            Text(
-              title,
-              style: const TextStyle(
-                color: AppColors.darkText,
-                fontSize: 9,
-                height: 1.2,
+            Icon(icon, color: AppColors.primary, size: 18),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                title,
+                style: const TextStyle(
+                  color: AppColors.darkText,
+                  fontSize: 9,
+                  height: 1.2,
+                ),
               ),
             ),
           ],

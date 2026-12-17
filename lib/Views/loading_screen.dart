@@ -1,5 +1,6 @@
 
 import 'package:material_ui/material_ui.dart';
+import '../theme/app_colors.dart';
 import 'login.dart';
 
 
@@ -21,7 +22,7 @@ class _SplashScreenState extends State<LoadingScreen>
 
     _loadingController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(seconds: 3),
     );
 
     _loadingController.forward().whenComplete(() {
@@ -44,7 +45,7 @@ class _SplashScreenState extends State<LoadingScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.darkBackground,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -84,12 +85,12 @@ class _SplashScreenState extends State<LoadingScreen>
                     children: const [
                       TextSpan(
                         text: 'DND Build',
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(color: AppColors.darkText),
                       ),
                       TextSpan(
                         text: 'AI',
                         style: TextStyle(
-                          color: Color(0xFF00C9AE),
+                          color: AppColors.primary,
                         ),
                       ),
                     ],
@@ -102,7 +103,7 @@ class _SplashScreenState extends State<LoadingScreen>
                   'DND CONSTRUCTION AND SERVICES',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Colors.white60,
+                    color: AppColors.darkTextSecondary,
                     fontSize: 10,
                     letterSpacing: 2.2,
                   ),
@@ -116,7 +117,7 @@ class _SplashScreenState extends State<LoadingScreen>
                     'AI-Powered Construction Management',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: Colors.white70,
+                      color: AppColors.darkTextSecondary,
                       fontSize: (screenWidth * 0.037).clamp(13.0, 17.0),
                     ),
                   ),
@@ -135,7 +136,7 @@ class _SplashScreenState extends State<LoadingScreen>
                         children: [
                           Container(
                             decoration: BoxDecoration(
-                              color: Colors.white24,
+                              color: AppColors.darkSurfaceLight,
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
@@ -143,7 +144,7 @@ class _SplashScreenState extends State<LoadingScreen>
                             widthFactor: _loadingController.value,
                             child: Container(
                               decoration: BoxDecoration(
-                                color: const Color(0xFF00C9AE),
+                                color: AppColors.primary,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                             ),
@@ -159,7 +160,7 @@ class _SplashScreenState extends State<LoadingScreen>
                 const Text(
                   'Loading...',
                   style: TextStyle(
-                    color: Colors.white38,
+                    color: AppColors.darkTextSecondary,
                     fontSize: 12,
                   ),
                 ),
@@ -172,7 +173,7 @@ class _SplashScreenState extends State<LoadingScreen>
                     'BUILT FOR DND. DESIGNED AROUND YOU.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: Colors.white38,
+                      color: AppColors.darkTextSecondary,
                       fontSize: 10,
                       letterSpacing: 0.8,
                     ),
@@ -197,12 +198,12 @@ class ConstructionLogoPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white38
+      ..color = AppColors.darkTextSecondary
       ..strokeWidth = 0.8
       ..style = PaintingStyle.stroke;
 
     final cyanPaint = Paint()
-      ..color = const Color(0xFF00C9AE)
+      ..color = AppColors.primary
       ..strokeWidth = 1.1
       ..style = PaintingStyle.stroke;
 

@@ -23,6 +23,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text("Let's talk about your space"), findsOneWidget);
+      expect(find.text('+ Choose an image'), findsOneWidget);
+      expect(find.text('living-room-reference.jpg'), findsNothing);
+      expect(tester.widget<TextField>(find.byType(TextField).last).maxLines, 6);
 
       await tester.drag(
         find.byType(SingleChildScrollView),
