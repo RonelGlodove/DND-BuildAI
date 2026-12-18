@@ -28,11 +28,9 @@ class _PanoramaResultScreenState extends State<PanoramaResultScreen> {
   }
 
   void _showSnack(String message) {
-    final c = AppColors.of(context);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: c.surfaceLight,
         behavior: SnackBarBehavior.floating,
       ),
     );

@@ -225,11 +225,9 @@ class AppProgressBar extends StatelessWidget {
 
 /// Shows the "coming soon" snackbar used across the client screens.
 void showComingSoon(BuildContext context, String feature) {
-  final c = AppColors.of(context);
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Text('$feature will be available soon.'),
-      backgroundColor: c.surfaceLight,
       behavior: SnackBarBehavior.floating,
     ),
   );

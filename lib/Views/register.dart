@@ -1,6 +1,7 @@
 
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
+import '../Services/auth_service.dart';
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
@@ -13,7 +14,8 @@ class RegistrationScreen extends StatefulWidget {
 class _RegistrationScreenState extends State<RegistrationScreen> {
   final _formKey = GlobalKey<FormState>();
 
-  final _nameController = TextEditingController();
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _mobileController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -22,10 +24,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
   bool _agreeToTerms = false;
+  bool _isRegistering = false;
 
   @override
   void dispose() {
-    _nameController.dispose();
+    _firstNameController.dispose();
+    _lastNameController.dispose();
     _emailController.dispose();
     _mobileController.dispose();
     _passwordController.dispose();
@@ -37,14 +41,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: AppColors.of(context).surfaceLight,
         behavior: SnackBarBehavior.floating,
       ),
     );
   }
 
-  void _registerAccount() {
-    if (!_formKey.currentState!.validate()) {
+  Future<void> _registerAccount() async {
+    if (_isRegistering || !_formKey.currentState!.validate()) {
       return;
     }
 
@@ -55,10 +58,44 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       return;
     }
 
-    // Connect client registration to Django backend here.
-    _showMessage(
-      'Registration is not connected to the backend yet.',
-    );
+    setState(() {
+      _isRegistering = true;
+    });
+
+    try {
+      final result = await AuthService.register(
+        firstName: _firstNameController.text.trim(),
+        lastName: _lastNameController.text.trim(),
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+        passwordConfirmation: _confirmPasswordController.text,
+        contactNumber: _mobileController.text.replaceAll(
+          RegExp(r'[\s-]'),
+          '',
+        ),
+      );
+
+      if (!mounted) return;
+
+      if (result['success'] == true) {
+        Navigator.pop(context, 'Account created. Please sign in.');
+        return;
+      }
+
+      final message = result['message'];
+      _showMessage(
+        message is String ? message : 'Registration failed. Please try again.',
+      );
+    } catch (error) {
+      if (!mounted) return;
+      _showMessage('Unable to create account: $error');
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isRegistering = false;
+        });
+      }
+    }
   }
 
   @override
@@ -207,28 +244,56 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
                         SizedBox(height: 22),
 
-                        // Full name
-                        _buildLabel('Full name'),
+                        // First name
+                        _buildLabel('First name'),
 
                         SizedBox(height: 7),
 
                         TextFormField(
-                          controller: _nameController,
+                          controller: _firstNameController,
                           textCapitalization:
                               TextCapitalization.words,
                           textInputAction: TextInputAction.next,
                           style: _fieldTextStyle(),
                           decoration: _inputDecoration(
-                            hint: 'Enter your full name',
+                            hint: 'Enter your first name',
                           ),
                           validator: (value) {
                             if (value == null ||
                                 value.trim().isEmpty) {
-                              return 'Please enter your full name.';
+                              return 'Please enter your first name.';
                             }
 
                             if (value.trim().length < 2) {
-                              return 'Please enter a valid name.';
+                              return 'Please enter a valid first name.';
+                            }
+
+                            return null;
+                          },
+                        ),
+
+                        SizedBox(height: 16),
+
+                        // Last name
+                        _buildLabel('Last name'),
+
+                        SizedBox(height: 7),
+
+                        TextFormField(
+                          controller: _lastNameController,
+                          textCapitalization: TextCapitalization.words,
+                          textInputAction: TextInputAction.next,
+                          style: _fieldTextStyle(),
+                          decoration: _inputDecoration(
+                            hint: 'Enter your last name',
+                          ),
+                          validator: (value) {
+                            if (value == null || value.trim().isEmpty) {
+                              return 'Please enter your last name.';
+                            }
+
+                            if (value.trim().length < 2) {
+                              return 'Please enter a valid last name.';
                             }
 
                             return null;
@@ -515,7 +580,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           height: 45,
                           width: double.infinity,
                           child: ElevatedButton(
-                            onPressed: _registerAccount,
+                            onPressed: _isRegistering ? null : _registerAccount,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.of(context).primary,
                               foregroundColor: Colors.black,
@@ -525,13 +590,21 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                     BorderRadius.circular(7),
                               ),
                             ),
-                            child: Text(
-                              'Create client account',
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
+                            child: _isRegistering
+                                ? const SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : const Text(
+                                    'Create client account',
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
                           ),
                         ),
 

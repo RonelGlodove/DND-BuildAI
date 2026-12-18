@@ -11,6 +11,18 @@ Future<bool> _onlineCheck() async => true;
 Future<bool> _offlineCheck() async => false;
 
 void main() {
+  test('snackbar colors contrast in light and dark themes', () {
+    final themePalettes = [
+      (AppTheme.lightTheme, AppColors.light),
+      (AppTheme.darkTheme, AppColors.dark),
+    ];
+
+    for (final (theme, palette) in themePalettes) {
+      expect(theme.snackBarTheme.backgroundColor, palette.text);
+      expect(theme.snackBarTheme.contentTextStyle?.color, palette.background);
+    }
+  });
+
   testWidgets('application colors follow system brightness', (
     WidgetTester tester,
   ) async {
@@ -102,7 +114,9 @@ void main() {
     expect(find.text('Create your account'), findsOneWidget);
   });
 
-  testWidgets('sample sign-in opens the menu', (WidgetTester tester) async {
+  testWidgets('sign-in requires credentials before contacting the backend', (
+    WidgetTester tester,
+  ) async {
     await openLogin(tester);
 
     final signIn = find.text('Sign in');
@@ -110,6 +124,8 @@ void main() {
     await tester.tap(signIn);
     await tester.pumpAndSettle();
 
-    expect(find.text('CLIENT WORKSPACE'), findsOneWidget);
+    expect(find.text('Enter your email address and password.'), findsOneWidget);
+    expect(find.text('CLIENT WORKSPACE'), findsNothing);
+    expect(find.text('Sign in'), findsOneWidget);
   });
 }

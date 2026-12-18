@@ -3,6 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:dnd_build_ai/Views/client/menu.dart';
 
 void main() {
+  testWidgets('dashboard greeting displays the signed-in user name', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: MenuScreen(displayName: 'Maya Chen')),
+    );
+
+    expect(find.text('Good morning, Maya Chen.'), findsOneWidget);
+  });
+
   testWidgets(
     'dashboard header stays fixed and submit inquiry opens a fixed-header form',
     (WidgetTester tester) async {

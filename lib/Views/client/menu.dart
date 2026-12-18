@@ -10,8 +10,13 @@ import 'room_upload.dart';
 
 class MenuScreen extends StatefulWidget {
   final int initialIndex;
+  final String displayName;
 
-  const MenuScreen({super.key, this.initialIndex = 0});
+  const MenuScreen({
+    super.key,
+    this.initialIndex = 0,
+    this.displayName = 'there',
+  });
 
   @override
   State<MenuScreen> createState() => _MenuScreenState();
@@ -44,7 +49,10 @@ class _MenuScreenState extends State<MenuScreen> {
       body: IndexedStack(
         index: _selectedIndex,
         children: [
-          _HomeDashboard(onNavigate: _onNavigationTap),
+          _HomeDashboard(
+            displayName: widget.displayName,
+            onNavigate: _onNavigationTap,
+          ),
           RoomUploadScreen(onNavigate: _onNavigationTap),
           ProjectProgressScreen(onNavigate: _onNavigationTap),
           ClientNotificationsScreen(onNavigate: _onNavigationTap),
@@ -68,15 +76,15 @@ class _MenuScreenState extends State<MenuScreen> {
 // ======================================================
 
 class _HomeDashboard extends StatelessWidget {
+  final String displayName;
   final ValueChanged<int> onNavigate;
 
-  const _HomeDashboard({required this.onNavigate});
+  const _HomeDashboard({required this.displayName, required this.onNavigate});
 
   void _showComingSoon(BuildContext context, String feature) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('$feature will be available soon.'),
-        backgroundColor: AppColors.of(context).surfaceLight,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -142,7 +150,7 @@ class _HomeDashboard extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'Good morning, Ana.',
+                  'Good morning, $displayName.',
                   style: TextStyle(
                     color: AppColors.of(context).text,
                     fontSize: 20,
@@ -240,9 +248,8 @@ class _HomeDashboard extends StatelessWidget {
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => EstimateQuotationScreen(
-                              onNavigate: onNavigate,
-                            ),
+                            builder: (_) =>
+                                EstimateQuotationScreen(onNavigate: onNavigate),
                           ),
                         ),
                       ),
@@ -291,9 +298,8 @@ class _HomeDashboard extends StatelessWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => EstimateQuotationScreen(
-                          onNavigate: onNavigate,
-                        ),
+                        builder: (_) =>
+                            EstimateQuotationScreen(onNavigate: onNavigate),
                       ),
                     ),
                     borderRadius: BorderRadius.circular(14),
@@ -374,7 +380,9 @@ class _HomeDashboard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.of(context).surface,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: AppColors.of(context).border.withOpacity(0.4)),
+        border: Border.all(
+          color: AppColors.of(context).border.withOpacity(0.4),
+        ),
       ),
 
       child: Column(
@@ -406,7 +414,10 @@ class _HomeDashboard extends StatelessWidget {
 
           Text(
             'Living room refresh · Mandaue City',
-            style: TextStyle(color: AppColors.of(context).textSecondary, fontSize: 9),
+            style: TextStyle(
+              color: AppColors.of(context).textSecondary,
+              fontSize: 9,
+            ),
           ),
 
           SizedBox(height: 20),
@@ -446,7 +457,9 @@ class _HomeDashboard extends StatelessWidget {
 
               backgroundColor: AppColors.of(context).border,
 
-              valueColor: AlwaysStoppedAnimation<Color>(AppColors.of(context).primary),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                AppColors.of(context).primary,
+              ),
             ),
           ),
 
@@ -500,7 +513,9 @@ class _HomeDashboard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.of(context).surface,
           borderRadius: BorderRadius.circular(13),
-          border: Border.all(color: AppColors.of(context).border.withOpacity(0.35)),
+          border: Border.all(
+            color: AppColors.of(context).border.withOpacity(0.35),
+          ),
         ),
 
         child: Row(
@@ -523,4 +538,3 @@ class _HomeDashboard extends StatelessWidget {
     );
   }
 }
-

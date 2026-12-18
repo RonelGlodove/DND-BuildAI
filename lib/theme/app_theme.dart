@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'app_colors.dart';
 
 class AppTheme {
@@ -25,9 +26,13 @@ class AppTheme {
     cardTheme: CardThemeData(
       color: AppColors.dark.surface,
       elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    ),
+
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: AppColors.dark.text,
+      contentTextStyle: TextStyle(color: AppColors.dark.background),
+      actionTextColor: AppColors.dark.primary,
     ),
 
     inputDecorationTheme: _inputTheme(AppColors.dark),
@@ -56,9 +61,13 @@ class AppTheme {
     cardTheme: CardThemeData(
       color: AppColors.light.surface,
       elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    ),
+
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: AppColors.light.text,
+      contentTextStyle: TextStyle(color: AppColors.light.background),
+      actionTextColor: AppColors.light.primary,
     ),
 
     inputDecorationTheme: _inputTheme(AppColors.light),
@@ -79,17 +88,12 @@ class AppTheme {
 
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(
-          color: colors.primary,
-          width: 1.5,
-        ),
+        borderSide: BorderSide(color: colors.primary, width: 1.5),
       ),
 
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(
-          color: colors.error,
-        ),
+        borderSide: BorderSide(color: colors.error),
       ),
     );
   }
