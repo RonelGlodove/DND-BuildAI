@@ -78,7 +78,10 @@ class AuthService {
         };
       }
 
-      final token = data['token'];
+      final responseData = data['data'];
+      final token =
+          data['token'] ??
+          (responseData is Map<String, dynamic> ? responseData['token'] : null);
       if (token is! String || token.isEmpty) {
         return {
           'success': false,
